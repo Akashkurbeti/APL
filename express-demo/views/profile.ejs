@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    h1 { color: #333; }
+    ul { list-style: none; padding: 0; }
+    li { background: #f4f4f4; margin: 5px 0; padding: 10px; }
+  </style>
+</head>
+<body>
+
+  <h1>Welcome, <%= username %>!</h1>
+  <p>Here are your details:</p>
+
+  <ul>
+    <li>Name: <%= user.firstName %> <%= user.lastName %></li>
+    <li>Email: <%= user.email %></li>
+  </ul>
+
+  <hr>
+
+  <h3>Your Skills:</h3>
+  <ul>
+    <% skills.forEach(function(skill) { %>
+      <li>
+        <%= skill %>
+      </li>
+    <% }); %>
+  </ul>
+
+  <% if (isAdmin) { %>
+    <p><strong>Admin Controls:</strong> You have admin privileges.</p>
+  <% } else { %>
+    <p>You are a standard user.</p>
+  <% } %>
+
+</body>
+</html>
